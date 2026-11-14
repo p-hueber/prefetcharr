@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `media_server.exclude_users` option to prevent selected users from
+  triggering prefetches, even when they are also in `media_server.users`.
+
 ### Security
 
 - Update dependencies to fix `serde_json` `RawValue` validation and stack

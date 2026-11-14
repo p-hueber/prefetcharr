@@ -128,6 +128,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     info!("{NAME} {VERSION}");
 
+    let users_in_both_lists = config
+        .media_server
+        .users
+        .iter()
+        .filter(|user| config.media_server.exclude_users.contains(*user))
+        .collect::<Vec<_>>();
+    if !users_in_both_lists.is_empty() {
+        warn!(
+            users = ?users_in_both_lists,
+            "Users listed in both include and exclude lists will not trigger prefetches"
+        );
+    }
+
     if config.legacy {
         warn!(
             "Legacy configuration method detected. \
@@ -211,7 +224,10 @@ async fn run(config: Config) -> anyhow::Result<()> {
         .now_playing_updates(interval, has_pending.clone())
         .inspect_err(|err| error!("Cannot fetch sessions from media server: {err}"))
         .filter_map(async |res| res.ok()) // remove errors
-        .filter(filter::users(config.media_server.users.as_slice()))
+        .filter(filter::users(
+            config.media_server.users.as_slice(),
+            config.media_server.exclude_users.as_slice(),
+        ))
         .filter(filter::libraries(config.media_server.libraries.as_slice()))
         .map(Message::NowPlaying)
         .map(Ok) // align with the error type of `PollSender`
