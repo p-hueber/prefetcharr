@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Update dependencies to fix `serde_json` `RawValue` validation and stack
+  overflow issues (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659) and
+  a stack overflow in `url::Url::origin()` (RUSTSEC-2026-0592).
+
+
 ## [1.7.1] - 2026-10-29
 
 ### Changed
